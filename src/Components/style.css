@@ -1,0 +1,194 @@
+.weather-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 119, 145, 0.06);
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 3rem;
+  align-items: center;
+  animation: fadeInCard 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.location-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.geo-icon {
+  color: #00a8cc;
+}
+
+.location-info h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a365d;
+  line-height: 1.2;
+}
+
+.location-info span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-temp-display {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.numeric-degrees h1 {
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: #007791;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.visual-weather-element {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.sun-glow {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #ff9100, #fff176);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(255, 145, 0, 0.5);
+}
+
+.weather-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.detail-pill {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detail-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 119, 145, 0.08);
+}
+
+.pill-icon-holder {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accent-sun {
+  background: #e0f7fa;
+  color: #00a8cc;
+}
+
+.accent-orange {
+  background: #fff3e0;
+  color: #ff9100;
+}
+
+.accent-blue {
+  background: #e1f5fe;
+  color: #0288d1;
+}
+
+.pill-meta p {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #718096;
+  margin-bottom: 0.15rem;
+}
+
+.pill-meta h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+/* @media (max-width: 992px) {
+  .weather-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .numeric-degrees h1 {
+    font-size: 4.5rem;
+  }
+} */
+ /* ---- Desktop Standard Grid ---- */
+.weather-details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: min-content;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* ---- Tablet & Medium Screens (Aapki Requirement) ---- */
+@media (max-width: 992px) {
+  .weather-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.75rem;
+  }
+  
+  .weather-details-grid {
+    /* Tablet par content khula rakhne ke liye 2 columns rakhein hain */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Mobile Screens (Aapki Requirement) ---- */
+@media (max-width: 480px) {
+  .weather-details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .numeric-degrees h1 {
+    font-size: 4.5rem;
+  }
+  
+  .weather-card {
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+}
